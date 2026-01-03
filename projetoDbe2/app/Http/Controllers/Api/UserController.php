@@ -59,7 +59,7 @@ class UserController extends Controller
                 $usuario->update($request->validated());
                 return new UsuarioUpdatedResource($usuario);
             } else {
-                return ("Acesso negado");
+                return response()->json(["error"=>"Acesso negado"],403);//manter a responsta em json com códico 403
             }
         } catch (Exception $error) {
             return $this->errorHandler("Erro ao atualizar usuario", $error, 500);
