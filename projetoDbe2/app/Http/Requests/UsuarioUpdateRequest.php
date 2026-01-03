@@ -23,8 +23,8 @@ class UsuarioUpdateRequest extends FormRequest
     {
         return [
             'nome_completo' => 'required|string|max:150',
-            'email' => 'required|email|max:150|unique:users,email',
-            'password' => 'required|string|min:6|max:255',
+            'email' => 'sometimes|email|max:150|unique:users,email',//Neste caso eu sou obrigado a mudar de email
+            'password' => 'sometimes|string|min:6|max:255',//neste caso também sou obrigado a trocar a senha
             'telefone' => 'nullable|string|max:20',
         ];
     }
