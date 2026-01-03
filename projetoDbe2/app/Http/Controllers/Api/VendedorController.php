@@ -54,6 +54,7 @@ class VendedorController extends Controller
     public function update(VendedorUpdateRequest $request, Vendedor $vendedor)
     {
         try {
+            //Qualquer usuário logado pode alterar os dados de qualquer vendedor?
             $vendedor->update($request->validated());
             return new VendedorUpdatedResource($vendedor);
         } catch (Exception $error) {
