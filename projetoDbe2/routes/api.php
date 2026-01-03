@@ -19,6 +19,7 @@ Route::apiResource('produtos', ProdutoController::class)->only(['index', 'show']
 Route::apiResource('usuarios', UserController::class)->parameters(['usuarios' => 'usuario'])->middleware('auth:sanctum');
 Route::apiResource('usuarios', UserController::class)->parameters(['usuarios' => 'usuario'])->only(['store']);
 
+//Aqui poderia usar a habilidade is-vendedor
 Route::apiResource('vendedores', VendedorController::class)->parameters(["vendedores" => 'vendedor'])->middleware(['auth:sanctum']);
 Route::apiResource('vendedores', VendedorController::class)->parameters(["vendedores" => 'vendedor'])->only(['index', 'show']);
 
